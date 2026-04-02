@@ -1,0 +1,76 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TestNeo Example API",
+    "version": "1.0.0",
+    "description": "Sample API spec for security testing — intentionally has issues"
+  },
+  "servers": [
+    { "url": "http://api.example.com/v1", "description": "Production (HTTP — insecure!)" }
+  ],
+  "paths": {
+    "/users": {
+      "get": {
+        "summary": "List all users",
+        "operationId": "listUsers",
+        "responses": { "200": { "description": "User list" } }
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "summary": "Admin: list all users with credentials",
+        "operationId": "adminListUsers",
+        "security": [],
+        "responses": { "200": { "description": "Admin user list" } }
+      },
+      "delete": {
+        "summary": "Admin: delete user",
+        "operationId": "adminDeleteUser",
+        "security": [],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login",
+        "operationId": "login",
+        "responses": { "200": { "description": "JWT token" } }
+      }
+    },
+    "/account/profile": {
+      "get": {
+        "summary": "Get my profile",
+        "operationId": "getProfile",
+        "security": [{ "BearerAuth": [] }],
+        "responses": { "200": { "description": "Profile data" } }
+      },
+      "put": {
+        "summary": "Update profile",
+        "operationId": "updateProfile",
+        "security": [{ "BearerAuth": [] }],
+        "responses": { "200": { "description": "Updated" } }
+      }
+    },
+    "/reports/export": {
+      "post": {
+        "summary": "Export all reports",
+        "operationId": "exportReports",
+        "responses": { "200": { "description": "Export file" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "LegacyApiKey": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "api_key"
+      }
+    }
+  }
+}
