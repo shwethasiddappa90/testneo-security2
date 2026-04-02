@@ -1,0 +1,13 @@
+.venv/
+.env
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+node_modules/
+.next/
+dist/
+build/
+observability/*.jsonl
+uvicorn
